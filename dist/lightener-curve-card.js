@@ -20,7 +20,7 @@
  * https://github.com/Gessink/lightener-curve-card
  */
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.1";
 
 /* ------------------------------------------------------------------ *
  * Texts (the UI is Dutch)
@@ -1199,7 +1199,16 @@ const STYLES = `
   .icon-btn.small { width: 28px; height: 28px; border-radius: 8px; --mdc-icon-size: 16px; }
   [hidden] { display: none !important; }
 
-  .body { padding: 0 16px 14px; }
+  .body { padding: 0 16px 14px; container: lcc-body / inline-size; }
+  /* On a phone the names need the room more than the bars do. */
+  @container lcc-body (max-width: 360px) {
+    .lamp-row { gap: 8px; }
+    .meter { flex-basis: 36px; }
+    .lamp-value { flex-basis: 38px; }
+  }
+  @container lcc-body (max-width: 240px) {
+    .meter { display: none; }
+  }
 
   :host, ha-card, .body, .chart, .preview, .lamps { min-width: 0; }
   .chart { width: 100%; margin: 4px 0 2px; overflow: hidden; }
